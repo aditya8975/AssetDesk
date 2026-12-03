@@ -8,9 +8,6 @@ asset inventory, maintenance history, warranty/maintenance-due alerts, and a das
 ![images](demo/IT.PNG)
 ---
 ---
-![images](demo/IT1.PNG)
----
----
 ![images](demo/IT2.PNG)
 ---
 ---

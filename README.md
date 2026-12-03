@@ -3,6 +3,19 @@
 Flask + SQLite app: tickets, categories, priorities with SLA timers, technician assignment, resolution workflow,
 asset inventory, maintenance history, warranty/maintenance-due alerts, and a dashboard.
 
+## demo
+---
+![images](demo/IT.PNG)
+---
+---
+![images](demo/IT1.PNG)
+---
+---
+![images](demo/IT2.PNG)
+---
+---
+![images](demo/IT3.PNG)
+---
 ## Run
 ```
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate

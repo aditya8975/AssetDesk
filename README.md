@@ -13,6 +13,9 @@ asset inventory, maintenance history, warranty/maintenance-due alerts, and a das
 ---
 ![images](demo/IT3.PNG)
 ---
+---
+![images](demo/IT4.PNG)
+---
 ## Run
 ```
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate

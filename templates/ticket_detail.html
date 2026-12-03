@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_m.html" import opts, objopts, csrf %}{% block title %}Ticket #{{ t.id }}{% endblock %}{% block body %}
+<h1>#{{ t.id }} {{ t.title }}</h1>
+<p class="meta"><span class="p p-{{ t.priority|lower }}">{{ t.priority }}</span> {{ t.status }} · {{ t.cat }} · Requested by {{ t.requester }} · Opened {{ t.created_at }} · <span class="{{ 'bad' if t.overdue }}">SLA due {{ t.due }}</span>
+{% if t.asset_tag %} · Asset <a href="/assets/{{ t.asset_id }}">{{ t.asset_tag }}</a>{% endif %}</p>
+<div class="grid"><section><p class="pre">{{ t.description }}</p>
+{% if t.resolution %}<h2>Resolution</h2><p class="pre">{{ t.resolution }}</p>{% endif %}
+<h2>History</h2>{% for e in events %}<div class="ev"><small>{{ e.created_at }}</small>{{ e.note }}</div>{% endfor %}</section>
+<form method="post" action="/tickets/{{ t.id }}/update" class="card">{{ csrf() }}<h2>Update ticket</h2>
+<label>Status<select name="status">{{ opts(STATUSES, t.status) }}</select></label>
+<label>Priority<select name="priority">{{ opts(PRIORITIES, t.priority) }}</select></label>
+<label>Technician<select name="assignee_id">{{ objopts(techs, t.assignee_id, 'Unassigned') }}</select></label>
+<label>Resolution summary<textarea name="resolution" rows="3">{{ t.resolution or '' }}</textarea></label>
+<label>Add note<textarea name="note" rows="2"></textarea></label><button class="btn">Save changes</button></form></div>{% endblock %}

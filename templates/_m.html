@@ -1,0 +1,3 @@
+{% macro opts(items, sel='', blank=None) %}{% if blank is not none %}<option value="">{{ blank }}</option>{% endif %}{% for i in items %}<option {{ 'selected' if i|string==sel|string }}>{{ i }}</option>{% endfor %}{% endmacro %}
+{% macro objopts(items, sel='', blank=None) %}{% if blank is not none %}<option value="">{{ blank }}</option>{% endif %}{% for i in items %}<option value="{{ i.id }}" {{ 'selected' if i.id|string==sel|string }}>{{ i.name }}</option>{% endfor %}{% endmacro %}
+{% macro csrf() %}<input type="hidden" name="_csrf" value="{{ csrf_token }}">{% endmacro %}

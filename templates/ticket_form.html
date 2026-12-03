@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "_m.html" import opts, objopts, csrf %}{% block title %}New ticket{% endblock %}{% block body %}
+<h1>New ticket</h1><form method="post" class="card">{{ csrf() }}
+<label>Title<input name="title" required maxlength="120" value="{{ f.title or '' }}"></label>
+<label>Description<textarea name="description" rows="5" required>{{ f.description or '' }}</textarea></label>
+<label>Requester<input name="requester" required value="{{ f.requester or '' }}"></label>
+<div class="two"><label>Category<select name="category_id" required>{{ objopts(categories, f.category_id) }}</select></label>
+<label>Priority<select name="priority">{{ opts(PRIORITIES, f.priority or 'Medium') }}</select></label>
+<label>Technician<select name="assignee_id">{{ objopts(techs, f.assignee_id, 'Unassigned') }}</select></label>
+<label>Related asset<select name="asset_id"><option value="">None</option>{% for a in assets %}<option value="{{ a.id }}" {{ 'selected' if a.id|string==f.asset_id }}>{{ a.tag }} – {{ a.name }}</option>{% endfor %}</select></label></div>
+<button class="btn">Create ticket</button></form>{% endblock %}

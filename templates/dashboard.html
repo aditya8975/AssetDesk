@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block body %}
+<h1>Dashboard</h1>
+<section class="kpis">
+<div><b>{{ stats.open }}</b>Open tickets</div><div class="{{ 'bad' if stats.overdue }}"><b>{{ stats.overdue }}</b>Past SLA</div>
+<div><b>{{ stats.unassigned }}</b>Unassigned</div><div><b>{{ stats.critical }}</b>Critical</div></section>
+<div class="grid">
+<section><h2>Needs attention</h2>{% for t in urgent %}<a class="row" href="/tickets/{{ t.id }}"><span class="p p-{{ t.priority|lower }}">{{ t.priority }}</span> #{{ t.id }} {{ t.title }}<small>{{ 'Past SLA · ' if t.overdue }}{{ t.tech or 'Unassigned' }}</small></a>{% else %}<p class="empty">No open tickets. Nice.</p>{% endfor %}</section>
+<section><h2>Technician workload</h2>{% for l in load %}<div class="bar"><span>{{ l.name }}</span><i style="width:{{ [l.n*20,100]|min }}%"></i><em>{{ l.n }}</em></div>{% endfor %}
+<h2>Tickets by category</h2>{% for c in by_cat %}<div class="bar"><span>{{ c.name }}</span><i style="width:{{ [c.n*20,100]|min }}%"></i><em>{{ c.n }}</em></div>{% else %}<p class="empty">No tickets yet.</p>{% endfor %}</section>
+<section><h2>Warranties ending within 60 days</h2>{% for a in warranty %}<a class="row" href="/assets/{{ a.id }}">{{ a.tag }} {{ a.name }}<small>Ends {{ a.warranty_end }}</small></a>{% else %}<p class="empty">None.</p>{% endfor %}</section>
+<section><h2>Maintenance due</h2>{% for m in due %}<a class="row" href="/assets/{{ m.asset_id }}">{{ m.tag }} {{ m.aname }}<small>Due {{ m.next_due }}{{ ' · overdue' if m.next_due < today }}</small></a>{% else %}<p class="empty">Nothing due.</p>{% endfor %}</section>
+</div>{% endblock %}

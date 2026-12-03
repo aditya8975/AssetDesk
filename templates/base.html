@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Helpdesk{% endblock %} · IT Desk</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header><a class="brand" href="/">IT Desk</a><nav>
+<a href="/" class="{{ 'on' if request.path=='/' }}">Dashboard</a><a href="/tickets" class="{{ 'on' if request.path.startswith('/tickets') }}">Tickets</a><a href="/assets" class="{{ 'on' if request.path.startswith('/assets') }}">Assets</a></nav>
+<a class="btn" href="/tickets/new">New ticket</a></header>
+<main>{% for c, m in get_flashed_messages(with_categories=true) %}<div class="flash {{ c }}" role="status">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</main></body></html>

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_m.html" import opts, csrf %}{% block title %}{{ a.tag }}{% endblock %}{% block body %}
+<h1>{{ a.tag }} · {{ a.name }}</h1>
+<p class="meta">{{ a.type }} · Serial {{ a.serial or '—' }} · {{ a.location or 'No location' }} · Purchased {{ a.purchase_date or '—' }} · Warranty {{ a.warranty_end or '—' }}{{ ' (expired)' if a.warranty_end and a.warranty_end < today }} · Lifetime maintenance cost {{ '%.2f'|format(total) }}</p>
+<div class="grid"><section><h2>Maintenance history</h2>
+<table><tr><th>Date</th><th>Type</th><th>Work done</th><th>By</th><th>Cost</th><th>Next due</th></tr>
+{% for m in history %}<tr><td>{{ m.performed_on }}</td><td>{{ m.type }}</td><td>{{ m.description }}</td><td>{{ m.performed_by }}</td><td>{{ '%.2f'|format(m.cost) }}</td><td>{{ m.next_due or '—' }}</td></tr>
+{% else %}<tr><td colspan="6" class="empty">No maintenance recorded yet.</td></tr>{% endfor %}</table>
+<h2>Related tickets</h2>{% for t in rel %}<a class="row" href="/tickets/{{ t.id }}">#{{ t.id }} {{ t.title }}<small>{{ t.status }}</small></a>{% else %}<p class="empty">No tickets linked to this asset.</p>{% endfor %}</section>
+<div><form method="post" action="/assets/{{ a.id }}/status" class="card">{{ csrf() }}<h2>Status</h2><label>Status<select name="status">{{ opts(ASSET_STATUSES, a.status) }}</select></label>
+<label>Assigned to<input name="assigned_to" value="{{ a.assigned_to or '' }}"></label><button class="btn">Save status</button></form>
+<form method="post" action="/assets/{{ a.id }}/maintenance" class="card">{{ csrf() }}<h2>Log maintenance</h2>
+<label>Type<select name="type">{{ opts(MAINT_TYPES) }}</select></label><label>Work done<textarea name="description" rows="2" required></textarea></label>
+<label>Technician<input name="performed_by" required></label><label>Date<input type="date" name="performed_on" value="{{ today }}" required></label>
+<label>Cost<input name="cost" type="number" step="0.01" min="0" value="0"></label><label>Next due<input type="date" name="next_due"></label><button class="btn">Log maintenance</button></form></div></div>{% endblock %}

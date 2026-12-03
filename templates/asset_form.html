@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_m.html" import opts, csrf %}{% block title %}Add asset{% endblock %}{% block body %}
+<h1>Add asset</h1><form method="post" class="card">{{ csrf() }}<div class="two">
+<label>Asset tag<input name="tag" required value="{{ f.tag or '' }}"></label><label>Name<input name="name" required value="{{ f.name or '' }}"></label>
+<label>Type<select name="type">{{ opts(ASSET_TYPES, f.type) }}</select></label><label>Status<select name="status">{{ opts(ASSET_STATUSES, f.status) }}</select></label>
+<label>Serial number<input name="serial" value="{{ f.serial or '' }}"></label><label>Assigned to<input name="assigned_to" value="{{ f.assigned_to or '' }}"></label>
+<label>Location<input name="location" value="{{ f.location or '' }}"></label><label>Purchase date<input type="date" name="purchase_date" value="{{ f.purchase_date or '' }}"></label>
+<label>Warranty ends<input type="date" name="warranty_end" value="{{ f.warranty_end or '' }}"></label></div><button class="btn">Save asset</button></form>{% endblock %}

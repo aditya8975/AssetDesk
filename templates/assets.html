@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "_m.html" import opts %}{% block title %}Assets{% endblock %}{% block body %}
+<h1>Assets <a class="btn" href="/assets/new">Add asset</a></h1>
+<form class="filters" method="get"><input name="q" placeholder="Search tag, name, user, serial" value="{{ f.q or '' }}"><select name="type">{{ opts(ASSET_TYPES, f.type, 'Any type') }}</select>
+<select name="status">{{ opts(ASSET_STATUSES, f.status, 'Any status') }}</select><button>Filter</button></form>
+<table><tr><th>Tag</th><th>Name</th><th>Type</th><th>Status</th><th>Assigned to</th><th>Location</th><th>Warranty</th></tr>
+{% for a in rows %}<tr><td><a href="/assets/{{ a.id }}">{{ a.tag }}</a></td><td>{{ a.name }}</td><td>{{ a.type }}</td><td>{{ a.status }}</td><td>{{ a.assigned_to or '—' }}</td><td>{{ a.location or '—' }}</td>
+<td class="{{ 'bad' if a.warranty_end and a.warranty_end < today }}">{{ a.warranty_end or '—' }}{{ ' (expired)' if a.warranty_end and a.warranty_end < today }}</td></tr>
+{% else %}<tr><td colspan="7" class="empty">No assets found. Add your first asset.</td></tr>{% endfor %}</table>{% endblock %}
